@@ -1,0 +1,36 @@
+-- Init schema for POS Admin Starter
+CREATE TABLE IF NOT EXISTS settings (
+  k VARCHAR(64) PRIMARY KEY,
+  v VARCHAR(255) NOT NULL
+);
+
+INSERT INTO settings(k, v) VALUES
+  ('tax_percent','3'),
+  ('service_percent','4'),
+  ('price_mode_default','INCLUSIVE'),
+  ('rounding','0')
+ON DUPLICATE KEY UPDATE v = VALUES(v);
+
+CREATE TABLE IF NOT EXISTS categories (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  slug VARCHAR(120) UNIQUE,
+  active TINYINT(1) NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS menu_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  sku VARCHAR(64),
+  name VARCHAR(200) NOT NULL,
+  description TEXT,
+  category_id INT NULL,
+  price DECIMAL(12,2) NOT NULL DEFAULT 0,
+  price_mode ENUM('INCLUSIVE','EXCLUSIVE') NOT NULL DEFAULT 'EXCLUSIVE',
+  apply_tax TINYINT(1) NOT NULL DEFAULT 1,
+  apply_service TINYINT(1) NOT NULL DEFAULT 1,
+  active TINYINT(1) NOT NULL DEFAULT 1,
+  image_path VARCHAR(255),
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_menu_category FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

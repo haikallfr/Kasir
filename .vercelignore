@@ -1,0 +1,11 @@
+.DS_Store
+.flow_cookie.txt
+.fresh2_cookie.txt
+.fresh_flow_cookie.txt
+.kasir_test_cookie.txt
+.owner_flow_cookie.txt
+.owner_test_cookie.txt
+.test_cookies.txt
+.git
+node_modules
+public/**/*.php

@@ -1,0 +1,2 @@
+ALTER TABLE orders
+ADD COLUMN table_number VARCHAR(50) NULL;

@@ -1,0 +1,4 @@
+ALTER TABLE users
+ADD COLUMN is_verified TINYINT(1) NOT NULL DEFAULT 0 AFTER role,
+ADD COLUMN otp_code VARCHAR(6) NULL AFTER is_verified,
+ADD COLUMN otp_expiry DATETIME NULL AFTER otp_code;
